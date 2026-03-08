@@ -1,0 +1,84 @@
+1.A+B)a = int(input())
+b = int(input())
+
+print(a + b)
+2.Dasturchilar kuni) y = int(input())
+
+if y % 400 == 0 or (y % 4 == 0 and y % 100 != 0):
+    day = 12
+else:
+    day = 13
+
+print("{:02d}/09/{:04d}".format(day, y))
+3.Minimum va maksimum yig'indi) a = list(map(int, input().split()))
+
+s = sum(a)
+mn = s - max(a)
+mx = s - min(a)
+
+print(mn, mx)
+4.yolg’iz son) n = int(input())
+a = list(map(int, input().split()))
+
+x = 0
+for i in a:
+    x ^= i
+
+print(x)
+5.yangi yil so’vg’asi) n = int(input())
+a, b, c = map(int, input().split())
+
+if a + b + c >= n:
+    print("Yes")
+else:
+    print("No")
+6.o’yin) n = int(input())
+
+prime = [True] * (n + 1)
+prime[0] = prime[1] = False
+
+for i in range(2, int(n**0.5) + 1):
+    if prime[i]:
+        for j in range(i*i, n+1, i):
+            prime[j] = False
+
+cnt = sum(prime)
+
+if cnt % 2 == 1:
+    print("Ali")
+else:
+    print("Bobur")
+7.sehrli kvadrat) s = [list(map(int, input().split())) for _ in range(3)]
+
+magic = [
+    [[8,1,6],[3,5,7],[4,9,2]],
+    [[6,1,8],[7,5,3],[2,9,4]],
+    [[4,9,2],[3,5,7],[8,1,6]],
+    [[2,9,4],[7,5,3],[6,1,8]],
+    [[8,3,4],[1,5,9],[6,7,2]],
+    [[4,3,8],[9,5,1],[2,7,6]],
+    [[6,7,2],[1,5,9],[8,3,4]],
+    [[2,7,6],[9,5,1],[4,3,8]]
+]
+
+ans = 10**9
+
+for m in magic:
+    cost = 0
+    for i in range(3):
+        for j in range(3):
+            cost += abs(s[i][j] - m[i][j])
+    ans = min(ans, cost)
+
+print(ans)
+8.noqob –N1) n, k = map(int, input().split())
+print(k // n)
+9.niqob –N2) n, k = map(int, input().split())
+print(k % n)
+10.partalar) a, b, c = map(int, input().split())
+
+desks = (a + 1) // 2 + (b + 1) // 2 + (c + 1) // 2
+
+print(desks)
+
+
